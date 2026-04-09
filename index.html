@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roman Volkonidov — Vibe Coder Portfolio</title>
+  <meta name="description" content="Full-stack developer, DeFi engineer, and AI-native builder. Portfolio of production systems spanning web, blockchain, trading, and security.">
+  <meta property="og:title" content="Roman Volkonidov — Vibe Coder">
+  <meta property="og:description" content="I don't write code the traditional way. I architect systems through conversation with AI and ship production-grade products at 10x speed.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #06060a;
+      --bg-card: #0d0d14;
+      --bg-card-hover: #12121c;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-hover: rgba(255, 255, 255, 0.12);
+      --text: #e8e8ed;
+      --text-muted: #7a7a8e;
+      --text-dim: #4a4a5e;
+      --accent: #6c5ce7;
+      --accent-soft: rgba(108, 92, 231, 0.12);
+      --accent-glow: rgba(108, 92, 231, 0.3);
+      --green: #00d2a0;
+      --green-soft: rgba(0, 210, 160, 0.1);
+      --amber: #f0b429;
+      --amber-soft: rgba(240, 180, 41, 0.1);
+      --red: #ff6b6b;
+      --red-soft: rgba(255, 107, 107, 0.1);
+      --blue: #4ea8de;
+      --blue-soft: rgba(78, 168, 222, 0.1);
+      --pink: #e056a0;
+      --pink-soft: rgba(224, 86, 160, 0.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === NOISE OVERLAY === */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* === GLOW BACKGROUND === */
+    .glow-bg {
+      position: fixed;
+      top: -40%;
+      left: -20%;
+      width: 80vw;
+      height: 80vw;
+      background: radial-gradient(circle, rgba(108, 92, 231, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-bg-2 {
+      position: fixed;
+      bottom: -30%;
+      right: -20%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(0, 210, 160, 0.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* === LAYOUT === */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    /* === NAV === */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(6, 6, 10, 0.8);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* === HERO === */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 64px;
+    }
+    .hero-content {
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 32px;
+      letter-spacing: 0.04em;
+    }
+    .hero-badge .pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 210, 160, 0.4); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(0, 210, 160, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--green) 50%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 560px;
+      margin-bottom: 40px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 48px;
+    }
+    .hero-stat .number {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-family: var(--mono);
+    }
+    .hero-stat .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background: #7c6ef0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* === SECTIONS === */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 56px;
+    }
+
+    /* === PROJECT CARDS === */
+    .projects-grid {
+      display: grid;
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--card-accent, var(--accent)), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .project-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+    .project-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .project-link {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .project-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .project-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tech-tag {
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .project-features {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    .project-features li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding: 4px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    .project-features li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* === FEATURED PROJECT (2-col layout) === */
+    .project-featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .project-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    /* === BOTS GRID === */
+    .bots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .bot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      transition: all 0.3s;
+    }
+    .bot-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+    .bot-card .bot-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+    .bot-card .bot-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .bot-card .bot-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* === SKILLS === */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .skill-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 16px;
+    }
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-item {
+      font-size: 0.8rem;
+      font-family: var(--mono);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .skill-item:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    /* === PHILOSOPHY === */
+    .philosophy-card {
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.08) 0%, rgba(0, 210, 160, 0.04) 100%);
+      border: 1px solid rgba(108, 92, 231, 0.15);
+      border-radius: var(--radius);
+      padding: 48px;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .philosophy-card blockquote {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .philosophy-card .author {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* === TIMELINE === */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--green), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 40px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -37px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+    }
+    .timeline-date {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      font-family: var(--mono);
+    }
+    .timeline-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* === CONTACT === */
+    .contact-section {
+      text-align: center;
+      padding: 120px 0;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    /* === FOOTER === */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+    }
+    footer p {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    /* === TERMINAL BLOCK === */
+    .terminal {
+      background: #0c0c14;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 40px 0;
+      font-family: var(--mono);
+    }
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border);
+    }
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .terminal-body {
+      padding: 20px 24px;
+      font-size: 0.82rem;
+      line-height: 2;
+      overflow-x: auto;
+    }
+    .terminal-body .comment { color: var(--text-dim); }
+    .terminal-body .cmd { color: var(--green); }
+    .terminal-body .output { color: var(--text-muted); }
+    .terminal-body .highlight { color: var(--accent); }
+    .terminal-body .warn { color: var(--amber); }
+
+    /* === SCROLL ANIMATIONS === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      section { padding: 60px 0; }
+      .hero-stats { flex-wrap: wrap; gap: 24px; }
+      .project-featured { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(6, 6, 10, 0.97);
+        backdrop-filter: blur(24px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        z-index: 99;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .nav-links a {
+        font-size: 1.3rem;
+        font-weight: 600;
+      }
+      .mobile-toggle { display: block; }
+      .hero h1 { font-size: 2.2rem; }
+      .project-card { padding: 24px; }
+      .philosophy-card { padding: 32px; }
+      .hero-stat .number { font-size: 1.5rem; }
+      .bots-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .bots-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glow-bg"></div>
+<div class="glow-bg-2"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-logo">roman<span>.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#bots">Bots</a></li>
+      <li><a href="#skills">Stack</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="pulse"></div>
+        Available for Vibe Coder roles
+      </div>
+      <h1>I build things that<br><span class="gradient">actually ship.</span></h1>
+      <p class="hero-desc">Full-stack developer, DeFi engineer, and AI-native builder. I architect production systems through conversation with AI — from Solidity smart contracts to React storefronts to autonomous security scanners. Solo.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View My Work ↓</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="number" style="color: var(--accent)">30+</div>
+          <div class="label">Projects Shipped</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number" style="color: var(--green)">5</div>
+          <div class="label">Live Websites</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number" style="color: var(--amber)">12+</div>
+          <div class="label">Trading Bots</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number" style="color: var(--blue)">1</div>
+          <div class="label">Smart Contract</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL -->
+<section style="padding: 0 0 40px 0;">
+  <div class="container">
+    <div class="terminal reveal">
+      <div class="terminal-header">
+        <div class="terminal-dot" style="background: #ff5f57;"></div>
+        <div class="terminal-dot" style="background: #febc2e;"></div>
+        <div class="terminal-dot" style="background: #28c840;"></div>
+        <span style="color: var(--text-dim); font-size: 0.75rem; margin-left: 8px;">~/Documents/IT</span>
+      </div>
+      <div class="terminal-body">
+        <span class="cmd">$ ls -la</span><br>
+        <span class="output">matreshka/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="comment"># E-commerce CMS + payment gateway</span><br>
+        <span class="output">liquidation-bot/&nbsp;&nbsp;&nbsp;</span> <span class="comment"># DeFi flash loan bot on Base</span><br>
+        <span class="output">cex-arb-bot/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="comment"># Cross-exchange arbitrage engine</span><br>
+        <span class="output">trendmaster-pro/&nbsp;&nbsp;&nbsp;</span> <span class="comment"># Algorithmic trading with EMA/ATR</span><br>
+        <span class="output">ai_hack/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span class="comment"># 7-phase vulnerability scanner</span><br>
+        <span class="output">grid-bot-dynamic/&nbsp;&nbsp;</span> <span class="comment"># Dynamic grid strategy</span><br>
+        <span class="output">GPTTrend-following/</span> <span class="comment"># AI-assisted trend following</span><br>
+        <span class="cmd">$ wc -l **/*.{js,ts,jsx,py,sol}</span><br>
+        <span class="highlight">&nbsp;&nbsp;200,000+</span> <span class="output">lines of production code</span><br>
+        <span class="cmd">$ pm2 list</span> <span class="comment"># on VPS 158.220.94.77</span><br>
+        <span class="warn">│ trendmaster-bot&nbsp;&nbsp;│ online │ 8080 │</span><br>
+        <span class="warn">│ cex-arb-bot&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ online │ 3000 │</span><br>
+        <span class="warn">│ liquidation-bot&nbsp;&nbsp;│ online │ 3021 │</span><br>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal">Portfolio</div>
+    <h2 class="section-title reveal">Production Systems</h2>
+    <p class="section-desc reveal">Not tutorials. Not MVPs. Each one runs in production — with deploy scripts, state persistence, error recovery, and real users.</p>
+
+    <div class="projects-grid project-featured">
+
+      <!-- Matreshka -->
+      <div class="project-card reveal" style="--card-accent: var(--amber);">
+        <div class="project-header">
+          <div class="project-icon" style="background: var(--amber-soft); color: var(--amber);">🏪</div>
+          <a href="https://matreshka-ruddy.vercel.app/" target="_blank" class="project-link">Live Site →</a>
+        </div>
+        <div class="project-title">Matreshka Master</div>
+        <div class="project-subtitle">Full-Stack E-Commerce CMS</div>
+        <p class="project-desc">Complete storefront + admin panel for a premium artisan brand. Multi-provider payment gateway (T-Bank, YooKassa, Robokassa, CloudPayments), Bitrix24/Telegram/WhatsApp webhook integrations, lead CRM, i18n (RU/EN/ZH), dark/light theming.</p>
+        <ul class="project-features">
+          <li>15+ React components with Framer Motion animations</li>
+          <li>Express API with SHA-256 token signing for payments</li>
+          <li>Admin panel: products, showcases, leads, settings, payments</li>
+          <li>Automated Vercel deployment pipeline</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-tag">React 19</span>
+          <span class="tech-tag">Vite 8</span>
+          <span class="tech-tag">Express 5</span>
+          <span class="tech-tag">Firebase</span>
+          <span class="tech-tag">Multer</span>
+          <span class="tech-tag">Framer Motion</span>
+        </div>
+      </div>
+
+      <!-- RV2Class -->
+      <div class="project-card reveal" style="--card-accent: var(--blue);">
+        <div class="project-header">
+          <div class="project-icon" style="background: var(--blue-soft); color: var(--blue);">🎓</div>
+          <a href="https://rv2class.com" target="_blank" class="project-link">Live Site →</a>
+        </div>
+        <div class="project-title">RV2Class</div>
+        <div class="project-subtitle">Video Tutoring Platform</div>
+        <p class="project-desc">Full learning management system with student portals, homework assignments, and video lessons. Each student gets a personalized dashboard with progress tracking. Serves 170+ students.</p>
+        <ul class="project-features">
+          <li>Student portal with unique links per student</li>
+          <li>Admin dashboard for managing lessons & homework</li>
+          <li>SEO-optimized landing page with i18n</li>
+          <li>Cloudflare-deployed with analytics integration</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Tailwind CSS</span>
+          <span class="tech-tag">Firebase</span>
+          <span class="tech-tag">Cloudflare</span>
+        </div>
+      </div>
+
+      <!-- Liquidation Bot -->
+      <div class="project-card reveal" style="--card-accent: var(--green);">
+        <div class="project-header">
+          <div class="project-icon" style="background: var(--green-soft); color: var(--green);">⚡</div>
+        </div>
+        <div class="project-title">MicroLiquidator</div>
+        <div class="project-subtitle">DeFi Flash Loan Arbitrage on Base L2</div>
+        <p class="project-desc">Autonomous liquidation engine targeting undercollateralized positions across Seamless, Moonwell, and Sonne Finance. Custom Solidity smart contract executes flash loan → liquidation → DEX swap → repay in a single atomic transaction.</p>
+        <ul class="project-features">
+          <li>MicroLiquidator.sol: ReentrancyGuard, custom errors, gas-optimized</li>
+          <li>Multicall-batched health monitoring across 500+ users per cycle</li>
+          <li>RPC failover (5 Base endpoints), Blockscout API user discovery</li>
+          <li>Real-time Borrow event listener for instant detection</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-tag">Solidity 0.8.20</span>
+          <span class="tech-tag">Ethers.js v6</span>
+          <span class="tech-tag">Hardhat</span>
+          <span class="tech-tag">Aave V3</span>
+          <span class="tech-tag">Aerodrome</span>
+          <span class="tech-tag">Base L2</span>
+        </div>
+      </div>
+
+      <!-- CEX Arb Bot -->
+      <div class="project-card reveal" style="--card-accent: var(--pink);">
+        <div class="project-header">
+          <div class="project-icon" style="background: var(--pink-soft); color: var(--pink);">📊</div>
+        </div>
+        <div class="project-title">CEX Arbitrage Bot</div>
+        <div class="project-subtitle">Cross-Exchange Spread Capture</div>
+        <p class="project-desc">1,671-line real-time arbitrage system. Monitors order books across Binance and Bybit via WebSocket, identifies spreads after fees, and executes hedged positions on both exchanges simultaneously.</p>
+        <ul class="project-features">
+          <li>Mainnet scanner → testnet executor with precision matching</li>
+          <li>HMAC-SHA256 signed REST orders on both exchanges</li>
+          <li>10 concurrent positions, automatic reconciliation</li>
+          <li>Real-time Socket.IO dashboard with live PnL</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">WebSocket</span>
+          <span class="tech-tag">Binance API</span>
+          <span class="tech-tag">Bybit V5</span>
+          <span class="tech-tag">Socket.IO</span>
+        </div>
+      </div>
+
+      <!-- Ubora Services -->
+      <div class="project-card reveal" style="--card-accent: var(--blue);">
+        <div class="project-header">
+          <div class="project-icon" style="background: var(--blue-soft); color: var(--blue);">🌍</div>
+          <a href="http://uboraservices.co.ke/" target="_blank" class="project-link">Live Site →</a>
+        </div>
+        <div class="project-title">Ubora Services</div>
+        <div class="project-subtitle">Business Website — Kenya</div>
+        <p class="project-desc">Professional services company website with service showcase, FAQ, client portfolio, Google Maps integration, and quote request form. Fully responsive, SEO-optimized business presence.</p>
+        <div class="project-tech">
+          <span class="tech-tag">HTML/CSS/JS</span>
+          <span class="tech-tag">Responsive</span>
+          <span class="tech-tag">SEO</span>
+          <span class="tech-tag">Google Maps</span>
+        </div>
+      </div>
+
+      <!-- AI Vuln Scanner -->
+      <div class="project-card reveal" style="--card-accent: var(--red);">
+        <div class="project-header">
+          <div class="project-icon" style="background: var(--red-soft); color: var(--red);">🔒</div>
+        </div>
+        <div class="project-title">AI Vulnerability Scanner</div>
+        <div class="project-subtitle">Autonomous 7-Phase Security Pipeline</div>
+        <p class="project-desc">Deterministic vulnerability scanner for the Wallet on Telegram HackerOne bounty. 13 specialized modules, zero AI in the hot path, cross-finding correlation with 10 attack chain rules.</p>
+        <ul class="project-features">
+          <li>Phases: Subfinder → HTTPx → Katana → FFUF → JS Intel → Deep Scan → GraphQL → Nuclei → Logic Fuzz → Chain Detection</li>
+          <li>Business logic fuzzing: IDOR, amount manipulation, auth bypass, race conditions</li>
+          <li>Parallel target processing, Telegram alerting, state deduplication</li>
+          <li>Optional DeepSeek R1 deep-dive for manual analysis</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Subfinder</span>
+          <span class="tech-tag">Nuclei</span>
+          <span class="tech-tag">Katana</span>
+          <span class="tech-tag">FFUF</span>
+          <span class="tech-tag">DeepSeek R1</span>
+        </div>
+      </div>
+
+      <!-- TrendMaster -->
+      <div class="project-card full-width reveal" style="--card-accent: var(--accent);">
+        <div class="project-header">
+          <div class="project-icon" style="background: var(--accent-soft); color: var(--accent);">🤖</div>
+        </div>
+        <div class="project-title">TrendMaster Pro</div>
+        <div class="project-subtitle">Algorithmic Trading Engine — Live on VPS</div>
+        <p class="project-desc">Headless TypeScript trading bot with tunable sensitivity (-10 to +10). EMA 9/21 crossover on 1-minute candles, ATR-based position sizing, trailing take profit. Risk-managed: 0.02% equity per trade, 20% max exposure, 5% daily drawdown circuit breaker. Deployed to VPS via PM2 with health checks and daily trade history backups via cron.</p>
+        <div class="project-tech">
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Bybit V5 WebSocket</span>
+          <span class="tech-tag">EMA/ATR</span>
+          <span class="tech-tag">PM2</span>
+          <span class="tech-tag">VPS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTS -->
+<section id="bots" style="padding-top: 40px;">
+  <div class="container">
+    <div class="section-label reveal">Infrastructure</div>
+    <h2 class="section-title reveal">Trading Bot Arsenal</h2>
+    <p class="section-desc reveal">Strategies deployed, backtested, and battle-hardened across Binance, Bybit, and MEXC. All with deploy scripts, state persistence, and PM2 process management.</p>
+
+    <div class="bots-grid">
+      <div class="bot-card reveal">
+        <span class="bot-icon">📐</span>
+        <div class="bot-name">Grid Bot Suite</div>
+        <div class="bot-desc">4 variants (standard, 100-grid, dynamic, pro) with adaptive grid spacing and MEXC 0% maker fee exploit.</div>
+      </div>
+      <div class="bot-card reveal">
+        <span class="bot-icon">⚖️</span>
+        <div class="bot-name">Rebalancing Bots</div>
+        <div class="bot-desc">Portfolio rebalancing across multiple assets with configurable thresholds and drift detection.</div>
+      </div>
+      <div class="bot-card reveal">
+        <span class="bot-icon">🧠</span>
+        <div class="bot-name">GPT Trend Following</div>
+        <div class="bot-desc">AI-assisted trend following with TypeScript bot, Bybit integration, and React analytics dashboard.</div>
+      </div>
+      <div class="bot-card reveal">
+        <span class="bot-icon">⚡</span>
+        <div class="bot-name">Micro Scalper</div>
+        <div class="bot-desc">Sub-second execution bot targeting micro-movements with precision order management.</div>
+      </div>
+      <div class="bot-card reveal">
+        <span class="bot-icon">🐸</span>
+        <div class="bot-name">Meme Trading</div>
+        <div class="bot-desc">PEPE futures & spot bots exploiting micro-cap inefficiency on low-liquidity pairs.</div>
+      </div>
+      <div class="bot-card reveal">
+        <span class="bot-icon">📈</span>
+        <div class="bot-name">Covered Call</div>
+        <div class="bot-desc">Options strategy automation. Real covered call execution with Hyro variant for enhanced yield.</div>
+      </div>
+      <div class="bot-card reveal">
+        <span class="bot-icon">🎯</span>
+        <div class="bot-name">True Neutral</div>
+        <div class="bot-desc">Market-neutral hedging strategy with analytics dashboard. Delta-neutral positioning.</div>
+      </div>
+      <div class="bot-card reveal">
+        <span class="bot-icon">💱</span>
+        <div class="bot-name">BestChange</div>
+        <div class="bot-desc">Exchange rate monitoring and arbitrage opportunity detection across fiat/crypto pairs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label reveal">Technical Stack</div>
+    <h2 class="section-title reveal">What I Work With</h2>
+    <p class="section-desc reveal">Not a list of buzzwords. Every item here maps to production code in my portfolio.</p>
+
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title" style="color: var(--blue);">Frontend</div>
+        <div class="skill-items">
+          <span class="skill-item">React 19</span>
+          <span class="skill-item">Vite 8</span>
+          <span class="skill-item">TypeScript</span>
+          <span class="skill-item">Framer Motion</span>
+          <span class="skill-item">Tailwind</span>
+          <span class="skill-item">Socket.IO</span>
+          <span class="skill-item">i18n</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title" style="color: var(--green);">Backend</div>
+        <div class="skill-items">
+          <span class="skill-item">Node.js</span>
+          <span class="skill-item">Express 5</span>
+          <span class="skill-item">Python</span>
+          <span class="skill-item">WebSocket</span>
+          <span class="skill-item">REST APIs</span>
+          <span class="skill-item">Firebase</span>
+          <span class="skill-item">Multer</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title" style="color: var(--accent);">Blockchain</div>
+        <div class="skill-items">
+          <span class="skill-item">Solidity</span>
+          <span class="skill-item">Ethers.js v6</span>
+          <span class="skill-item">Hardhat</span>
+          <span class="skill-item">Aave V3</span>
+          <span class="skill-item">Flash Loans</span>
+          <span class="skill-item">Aerodrome</span>
+          <span class="skill-item">Base L2</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title" style="color: var(--amber);">Trading</div>
+        <div class="skill-items">
+          <span class="skill-item">Binance Futures</span>
+          <span class="skill-item">Bybit V5</span>
+          <span class="skill-item">MEXC</span>
+          <span class="skill-item">EMA/ATR</span>
+          <span class="skill-item">Grid</span>
+          <span class="skill-item">Rebalancing</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title" style="color: var(--red);">Security</div>
+        <div class="skill-items">
+          <span class="skill-item">Nuclei</span>
+          <span class="skill-item">Subfinder</span>
+          <span class="skill-item">HTTPx</span>
+          <span class="skill-item">Katana</span>
+          <span class="skill-item">FFUF</span>
+          <span class="skill-item">Logic Fuzzing</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title" style="color: var(--pink);">DevOps & AI</div>
+        <div class="skill-items">
+          <span class="skill-item">PM2</span>
+          <span class="skill-item">Vercel</span>
+          <span class="skill-item">Cloudflare</span>
+          <span class="skill-item">VPS/SSH</span>
+          <span class="skill-item">DeepSeek R1</span>
+          <span class="skill-item">AI Pair Coding</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="container">
+    <div class="philosophy-card reveal">
+      <blockquote>"I don't write code the traditional way anymore. I architect systems through conversation with AI, iterate at the speed of thought, and ship production-grade products in hours instead of weeks."</blockquote>
+      <p class="author">— My workflow since 2024</p>
+    </div>
+
+    <div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+      <div class="bot-card reveal" style="text-align: center; padding: 32px;">
+        <span class="bot-icon">🏗️</span>
+        <div class="bot-name">Full-Stack Fluency</div>
+        <div class="bot-desc">Solidity to React to Python — I move across the entire stack without friction.</div>
+      </div>
+      <div class="bot-card reveal" style="text-align: center; padding: 32px;">
+        <span class="bot-icon">⚡</span>
+        <div class="bot-name">AI-Accelerated</div>
+        <div class="bot-desc">A traditional team would need 3-4 engineers. I shipped this portfolio solo with AI as a force multiplier.</div>
+      </div>
+      <div class="bot-card reveal" style="text-align: center; padding: 32px;">
+        <span class="bot-icon">🚀</span>
+        <div class="bot-name">Production First</div>
+        <div class="bot-desc">Deploy scripts. State persistence. Error recovery. Graceful shutdown. Real-time monitoring. These run in production.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-label reveal">Let's Talk</div>
+    <h2 class="section-title reveal" style="max-width: 100%;">Ready to build something<br>that actually ships?</h2>
+    <p class="section-desc reveal" style="margin: 16px auto 0;">I build fast, I build deep, and I build things that run in production.<br>Happy to walk through any of these systems live.</p>
+    <div class="contact-links reveal">
+      <a href="https://t.me/teacheroman" target="_blank" class="btn btn-primary">Telegram</a>
+      <a href="mailto:romanvolkonidov@gmail.com" class="btn btn-secondary">Email Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 Roman Volkonidov · Built with AI in a single session</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Navbar background on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+      navbar.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+    } else {
+      navbar.style.borderBottomColor = 'rgba(255,255,255,0.03)';
+    }
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      // Close mobile menu
+      document.querySelector('.nav-links').classList.remove('show');
+    });
+  });
+</script>
+
+</body>
+</html>
